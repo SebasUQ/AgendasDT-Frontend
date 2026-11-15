@@ -33,6 +33,15 @@
   overflow: hidden;
 }
 
+.error{
+  color: red;
+  align-self: center;
+}
+
+.succed{
+  color: lightseagreen;
+  align-self: center;
+}
 
 /* ========================================= */
 /* HEADER DE LAS TARJETAS */
@@ -452,7 +461,7 @@
 }
 
 
-.update-button.modified {
+.update-button:enabled {
   background: #5f91b5;
   color: white;
 
@@ -462,7 +471,7 @@
 }
 
 
-.update-button.modified:hover {
+.update-button:enabled:hover {
   background: #4f819f;
 
   transform: translateY(-1px);

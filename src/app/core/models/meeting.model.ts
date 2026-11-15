@@ -15,10 +15,11 @@ export interface MeetingResponse{
   patientId: number;
   doctorId: number;
   chairId: number;
-  startAt: Date;
+  startsAt: Date;
   endsAt: Date;
   reason: string;
-  meetingStatus: MeetingStatus;
+  status: MeetingStatus;
+  version: number
 }
 
 export interface MeetingUpdateRequest {
@@ -36,4 +37,9 @@ export interface MeetingListResponse {
   size: number;
   totalElements: number;
   totalPages: number;
+}
+
+export interface MeetingStatusRequest {
+  status: MeetingStatus;
+  version: number;
 }

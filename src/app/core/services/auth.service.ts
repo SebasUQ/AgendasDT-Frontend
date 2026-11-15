@@ -5,6 +5,7 @@ import { tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { AuthResponse, LoginRequest, RegisterRequest, User } from '../models/auth.model';
 import { Rol } from '../models/rol.enum';
+import { UserResponse } from '../models/user.model';
 
 const TOKEN_KEY = 'dt_token';
 const USER_KEY = 'dt_user';
@@ -72,13 +73,29 @@ export class AuthService {
       email: res.email,
       rol: res.rol,
       ID: res.ID,
-      phone: res.phone
+      phone: res.phone,
+      version: res.version
     };
     try {
       localStorage.setItem(TOKEN_KEY, res.token);
       localStorage.setItem(USER_KEY, JSON.stringify(usuario));
     } catch {}
     this._usuario.set(usuario);
+  }
+
+  actualizarUsuario(res: UserResponse) {
+    const usuarioNuevo: User = {
+      nombre: `${res.name} ${res.lastName}`,
+      email: res.email,
+      rol:res.rol,
+      ID:res.id,
+      phone: res.phone,
+      version: res.version
+    };
+    try {
+      localStorage.setItem(USER_KEY, JSON.stringify(usuarioNuevo));
+    } catch {}
+    this._usuario.set(usuarioNuevo);
   }
 
   private leerUsuario(): User | null {

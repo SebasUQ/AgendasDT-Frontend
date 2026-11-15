@@ -73,17 +73,9 @@
         <div class="appointment-main">
 
           <div class="appointment-field">
-            <span class="field-label">Especialidad</span>
-            <span class="field-value">
-              {{ citaActual.especialidad }}
-            </span>
-          </div>
-
-
-          <div class="appointment-field">
             <span class="field-label">Profesional</span>
             <span class="field-value">
-              {{ citaActual.profesional }}
+              {{ citaActual.doctorId }}
             </span>
           </div>
 
@@ -91,16 +83,16 @@
           <div class="appointment-row">
 
             <div class="appointment-field">
-              <span class="field-label">Fecha</span>
+              <span class="field-label">Inicio</span>
               <span class="field-value">
-                {{ citaActual.fecha }}
+                {{ citaActual.startsAt }}
               </span>
             </div>
 
             <div class="appointment-field">
-              <span class="field-label">Hora</span>
+              <span class="field-label">Final</span>
               <span class="field-value">
-                {{ citaActual.hora }}
+                {{ citaActual.endsAt }}
               </span>
             </div>
 
@@ -111,7 +103,7 @@
             <span class="field-label">Estado</span>
 
             <span class="appointment-status">
-              {{ citaActual.estado }}
+              {{ citaActual.status }}
             </span>
           </div>
 
@@ -125,7 +117,7 @@
           <button
             type="button"
             class="cancel-button"
-            (click)="cancelarCita()"
+            (click)="mostrarDialogo = true"
           >
 
             <svg
@@ -144,6 +136,16 @@
             Cancelar cita
 
           </button>
+
+          <app-confirm-dialog-component
+            [visible]="mostrarDialogo"
+            titulo="¿Cancelar cita?"
+            mensaje="Esta acción retirara su solicitud de atención medica"
+            textoBotonCancelar="Cerrar"
+            textoBotonConfirmar="Cancelar"
+            (cancelado)="cerrarDialogo()"
+            (confirmado)="cancelarCita()"
+          />
 
         </div>
 
@@ -224,69 +226,70 @@
     </div>
 
 
-    <div class="personal-content">
+    <form [formGroup]="form" (ngSubmit)="actualizarDatos()">
+      <div class="personal-content">
 
-      <!-- Nombre -->
+        <!-- Nombre -->
 
-      <div class="input-group">
+        <div class="input-group">
 
-        <label for="nombre">
-          Nombres y apellidos
-        </label>
+          <label for="nombre">
+            Nombres y apellidos
+          </label>
 
-        <div class="input-container">
+          <div class="input-container">
 
-          <input
-            id="nombre"
-            type="text"
-            [value]= User()?.nombre
-            readonly
-          />
+            <input
+              id="nombre"
+              type="text"
+              formControlName="nombre"
+              readonly
+            />
 
-        </div>
-
-      </div>
-
-
-      <!-- Documento -->
-
-      <div class="input-group">
-
-        <label for="documento">
-          Documento / identificación
-        </label>
-
-        <div class="input-container">
-
-          <input
-            id="documento"
-            type="text"
-            [value]= "User()?.ID"
-            readonly
-          />
+          </div>
 
         </div>
 
-      </div>
+
+        <!-- Documento -->
+
+        <div class="input-group">
+
+          <label for="documento">
+            Documento / identificación
+          </label>
+
+          <div class="input-container">
+
+            <input
+              id="documento"
+              type="text"
+              formControlName="documento"
+              readonly
+            />
+
+          </div>
+
+        </div>
 
 
-      <!-- Correo -->
+        <!-- Correo -->
 
-      <div class="input-group">
+        <div class="input-group">
 
-        <label for="correo">
-          Correo electrónico
-        </label>
+          <label for="correo">
+            Correo electrónico
+          </label>
 
-        <div class="input-container editable">
+          <div class="input-container editable">
 
-          <input
-            id="correo"
-            type="email"
-            [(ngModel)]= "correo"
-          />
+            <input
+              id="correo"
+              type="email"
+              formControlName="email"
+            />
 
-          <span class="edit-icon">
+            <span class="edit-icon">
 
             <svg
               viewBox="0 0 24 24"
@@ -310,28 +313,28 @@
 
           </span>
 
+          </div>
+
         </div>
 
-      </div>
 
+        <!-- Teléfono -->
 
-      <!-- Teléfono -->
+        <div class="input-group">
 
-      <div class="input-group">
+          <label for="telefono">
+            Teléfono / celular
+          </label>
 
-        <label for="telefono">
-          Teléfono / celular
-        </label>
+          <div class="input-container editable">
 
-        <div class="input-container editable">
+            <input
+              id="telefono"
+              type="tel"
+              formControlName="phone"
+            />
 
-          <input
-            id="telefono"
-            type="tel"
-            [(ngModel)]="telefono"
-          />
-
-          <span class="edit-icon">
+            <span class="edit-icon">
 
             <svg
               viewBox="0 0 24 24"
@@ -355,30 +358,37 @@
 
           </span>
 
+          </div>
+
         </div>
+
+        @if (error()) {
+          <p class="error">{{ error() }}</p>
+        } @else if (cambioExitoso){
+          <p class="succed">Datos actualizados correctamente</p>
+        }
 
       </div>
 
-    </div>
 
 
-    <!-- ========================= -->
-    <!-- BOTÓN ACTUALIZAR -->
-    <!-- ========================= -->
+      <!-- ========================= -->
+      <!-- BOTÓN ACTUALIZAR -->
+      <!-- ========================= -->
 
-    <div class="personal-actions">
+      <div class="personal-actions">
 
-      <button
-        type="button"
-        class="update-button"
-        [class.modified]="datosModificados"
-        [disabled]="!datosModificados"
-        (click)="actualizarDatos()"
-      >
-        Actualizar
-      </button>
+        <button
+          type="submit"
+          class="update-button"
+          [disabled]= "!puedeActualizar()"
+        >
+          {{ cargando() ? 'Actualizando...' : 'Actualizar' }}
+        </button>
 
-    </div>
+      </div>
+
+    </form>
 
   </section>
 

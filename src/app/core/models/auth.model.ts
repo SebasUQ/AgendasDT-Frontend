@@ -21,6 +21,7 @@ export interface AuthResponse {
   email: string;
   ID: number;
   phone: string;
+  version: number;
 }
 
 export interface User {
@@ -29,4 +30,5 @@ export interface User {
   rol: Rol;
   ID: number;
   phone: string;
+  version: number;
 }

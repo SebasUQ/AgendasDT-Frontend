@@ -12,4 +12,5 @@ export class SessionService {
   readonly nombre = computed(() => this.usuario()?.nombre ?? '');
   readonly email = computed(() => this.usuario()?.email ?? '');
   readonly phone = computed(() => this.usuario()?.phone ?? '');
+  readonly version = computed(() => this.usuario()?.version ?? 0);
 }

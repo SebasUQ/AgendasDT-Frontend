@@ -9,17 +9,7 @@ import { HistoryDetailsComponent } from '../../../shared/components/history-deta
   templateUrl: './clinical-history-component.html',
 })
 export class ClinicalHistoryComponent {
-  clinicalHistory: clinicalHistory[] = [
-    {
-      historyId: 1,
-      patientId: 1,
-      fecha: '21/10/2021',
-      diagnostico: 'asm',
-      observaciones: 'ksk',
-      tratamiento: '',
-    },
-
-  ];
+  clinicalHistory: clinicalHistory[] = [];
 
   mostrarDetalle = false;
 
