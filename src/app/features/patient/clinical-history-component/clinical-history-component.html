@@ -26,13 +26,9 @@
 
       <app-history-card-component
 
-        [fecha]="historial.fecha"
+        [diagnostico]="historial.diagnosis"
 
-        [diagnostico]="historial.diagnostico"
-
-        [tratamiento]="historial.tratamiento"
-
-        [observaciones]="historial.observaciones"
+        [observaciones]="historial.observations"
 
         (verDetalle)="abrirDetalle(historial)"
       />
@@ -43,15 +39,11 @@
 
       <app-history-details-component
 
-        [fecha]="historialSeleccionado.fecha"
+        [diagnostico]="historialSeleccionado.diagnosis"
 
-        [diagnostico]="historialSeleccionado.diagnostico"
+        [observaciones]="historialSeleccionado.observations"
 
-        [observaciones]="historialSeleccionado.observaciones"
-
-        [tratamiento]="historialSeleccionado.tratamiento"
-
-        [medicamentos]="historialSeleccionado.medicamentos"
+        [tratamiento]="historialSeleccionado.treatmentId"
 
         (cerrar)="cerrarDetalle()"
 

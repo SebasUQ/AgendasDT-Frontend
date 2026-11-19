@@ -68,13 +68,7 @@
             <select
               id="specialty"
               [value]="especialidadSeleccionada?.id ?? ''"
-              (change)="
-                                seleccionarEspecialidad(
-                                    specialties[
-                                        +$any($event.target).value - 1
-                                    ]
-                                )
-                            "
+              (change)="seleccionarEspecialidad(specialties[+$any($event.target).value - 1])"
             >
 
               @for (
@@ -115,15 +109,8 @@
             <select
               id="professional"
               [value]="profesionalSeleccionado?.id ?? ''"
-              (change)="
-                                seleccionarProfesional(
-                                    profesionalesDisponibles.find(
-                                        p =>
-                                        p.id ===
-                                        +$any($event.target).value
-                                    )!
-                                )
-                            "
+              (change)="seleccionarProfesional(profesionalesDisponibles
+              .find(p =>p.id === +$any($event.target).value)!)"
             >
 
               <option
@@ -205,9 +192,7 @@
               </button>
 
 
-              <span>
-                                {{ nombreMesActual | titlecase }}
-                            </span>
+              <span>{{ nombreMesActual | titlecase }}</span>
 
 
               <button
@@ -246,16 +231,8 @@
                   <button
                     type="button"
                     class="day"
-                    [class.selected]="
-                                            esFechaSeleccionada(
-                                                dia.date
-                                            )
-                                        "
-                    (click)="
-                                            seleccionarFecha(
-                                                dia.date
-                                            )
-                                        "
+                    [class.selected]="esFechaSeleccionada(dia.date)"
+                    (click)="seleccionarFecha(dia.date)"
                   >
                     {{ dia.number }}
                   </button>
@@ -307,12 +284,8 @@
                 <button
                   type="button"
                   class="time-button"
-                  [class.selected]="
-                                        horaSeleccionada === hora
-                                    "
-                  (click)="
-                                        seleccionarHora(hora)
-                                    "
+                  [class.selected]="horaSeleccionada === hora"
+                  (click)="seleccionarHora(hora)"
                 >
 
                   {{ hora }}
@@ -447,14 +420,7 @@
                         Especialidad
                     </span>
 
-          <span class="summary-value">
-
-                        {{
-              especialidadSeleccionada?.name
-              || 'No seleccionada'
-            }}
-
-                    </span>
+          <span class="summary-value">{{especialidadSeleccionada?.name || 'No seleccionada'}}</span>
 
         </div>
 
@@ -466,14 +432,7 @@
                         Profesional
                     </span>
 
-          <span class="summary-value">
-
-                        {{
-              profesionalSeleccionado?.name
-              || 'No seleccionado'
-            }}
-
-                    </span>
+          <span class="summary-value">{{profesionalSeleccionado?.name || 'No seleccionado'}}</span>
 
         </div>
 
@@ -485,13 +444,7 @@
                         Fecha
                     </span>
 
-          <span class="summary-value">
-
-                        {{
-              fechaFormateada
-            }}
-
-                    </span>
+          <span class="summary-value">{{fechaFormateada}}</span>
 
         </div>
 
@@ -503,14 +456,7 @@
                         Hora
                     </span>
 
-          <span class="summary-value">
-
-                        {{
-              horaSeleccionada
-              || 'No seleccionada'
-            }}
-
-                    </span>
+          <span class="summary-value">{{horaSeleccionada || 'No seleccionada'}}</span>
 
         </div>
 
@@ -571,16 +517,14 @@
       <button
         type="button"
         class="confirm-button"
-        [disabled]="
-                    !especialidadSeleccionada ||
+        [disabled]="!especialidadSeleccionada ||
                     !profesionalSeleccionado ||
                     !fechaSeleccionada ||
-                    !horaSeleccionada
-                "
+                    !horaSeleccionada"
         (click)="confirmarCita()"
       >
 
-        Confirmar cita
+        {{ cargando() ? 'Agendando...' : 'Confirmar cita' }}
 
         <svg
           viewBox="0 0 24 24"
@@ -606,6 +550,12 @@
 
       </button>
 
+      @if (error()) {
+        <p class="error">{{ error() }}</p>
+      }
+      @if (cambioExitoso){
+        <p class="succed">La cita a sido agendada con éxito</p>
+      }
 
 
       <div class="confirmation-notice">

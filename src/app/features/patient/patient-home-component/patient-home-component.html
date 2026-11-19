@@ -75,7 +75,7 @@
           <div class="appointment-field">
             <span class="field-label">Profesional</span>
             <span class="field-value">
-              {{ citaActual.doctorId }}
+              {{ doctor?.name }}
             </span>
           </div>
 
@@ -114,6 +114,10 @@
 
         <div class="appointment-actions">
 
+          @if (errorCancelar()){
+            <p class="error">{{msjError()}}</p>
+          }
+
           <button
             type="button"
             class="cancel-button"
@@ -148,6 +152,8 @@
           />
 
         </div>
+
+
 
       </div>
 

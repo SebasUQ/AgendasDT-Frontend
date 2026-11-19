@@ -13,4 +13,8 @@ export class UserService {
   actualizarDatos(userId: number, request: UserUpdateRequest): Observable<UserResponse> {
     return this.http.patch<UserResponse>(`${this.apiUrl}/${userId}`, request);
   }
+
+  obtenerUsuario (userId: number): Observable<UserResponse>{
+    return this.http.get<UserResponse>(`${this.apiUrl}/${userId}`);
+  }
 }

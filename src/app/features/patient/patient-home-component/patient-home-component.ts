@@ -16,9 +16,10 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { AuthService } from '../../../core/services/auth.service';
 import {MeetingService} from '../../../core/services/meeting.service';
 import {Router} from '@angular/router';
-import { MeetingResponse, MeetingStatusRequest } from '../../../core/models/meeting.model';
+import { MeetingResponse } from '../../../core/models/meeting.model';
 import {ConfirmDialogComponent} from '../../../shared/components/confirm-dialog-component/confirm-dialog-component';
 import {MeetingStatus} from '../../../core/models/meetingStatus.enum';
+import { UserResponse } from '../../../core/models/user.model';
 
 @Component({
   imports: [FormsModule, ReactiveFormsModule, ConfirmDialogComponent],
@@ -81,6 +82,7 @@ export class PatientHomeComponent implements OnInit {
   // ============================
 
   citaActual: MeetingResponse | null = null;
+  doctor: UserResponse | null = null;
 
   cargarCita(): void {
     const user = this.sessionService.usuario();
@@ -98,6 +100,18 @@ export class PatientHomeComponent implements OnInit {
         this.citaActual = null;
       },
     });
+
+    this.obtenerDoctor();
+  }
+
+  obtenerDoctor(): void {
+    if (this.citaActual) {
+      this.userService.obtenerUsuario(this.citaActual.doctorId).subscribe({
+        next: (usuario) => {
+          this.doctor = usuario;
+        },
+      });
+    }
   }
 
   // ============================
@@ -176,15 +190,28 @@ export class PatientHomeComponent implements OnInit {
     this.mostrarDialogo = false;
   }
 
-  // @ts-ignore
+  errorCancelar = signal(false);
+  msjError = signal<string | null>(null);
+
   cancelarCita(): void {
-    if(!this.citaActual){
+    if (!this.citaActual) {
       return;
     }
     const MeetingStatusRequest = {
       status: MeetingStatus.Cancelada,
-      version: this.citaActual?.version,
+      version: this.citaActual.version,
     };
-    this.meetingService.cancelarCita(this.citaActual?.id, MeetingStatusRequest).subscribe({});
+    this.meetingService.cancelarCita(this.citaActual.id, MeetingStatusRequest).subscribe({
+      error: (err) => {
+        this.errorCancelar.set(true);
+        this.msjError.set(this.msjErrorCancelar(err));
+      },
+    });
+    this.mostrarDialogo = false;
+    this.cargarCita();
+  }
+
+  private msjErrorCancelar(err: HttpErrorResponse): string {
+    return err.message;
   }
 }

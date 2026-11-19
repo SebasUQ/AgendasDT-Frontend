@@ -910,6 +910,18 @@
   transform: translateY(0);
 }
 
+.error{
+  padding: 15px 0 0;
+  color: red;
+  align-self: center;
+}
+
+.succed{
+  padding: 15px 0 0;
+  color: lightseagreen;
+  align-self: center;
+}
+
 
 /* =========================================================
    AVISO
